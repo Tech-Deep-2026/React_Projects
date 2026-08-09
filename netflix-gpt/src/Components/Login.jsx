@@ -1,6 +1,8 @@
 import Header from "./Header";
 import { useState, useRef} from "react";
 import { checkValidateData } from "../utils/validations";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../utils/firebase";
 
 const Login = () => {
     const [isSignInForm, setIsSignInForm] = useState(true);
@@ -13,16 +15,44 @@ const Login = () => {
         setIsSignInForm(!isSignInForm);
     }
 
-    const handleSubmitButton = (e) => { 
+    const handleSubmitButton = (e) => {
         e.preventDefault();
-        console.log(email.current.value, password.current.value);
         const message = checkValidateData(email.current.value, password.current.value);
-        console.log(message.message);
-        setErrMessage(message.message);
-        // if (!isValid) {
-        //     // Handle form submission
-        //     console.log(checkValidateData.message);
-        // }
+
+        if (message) {
+            setErrMessage(message.message);
+            return;
+        }
+
+        setErrMessage("");
+
+        if (!isSignInForm) {
+            createUserWithEmailAndPassword(auth, email.current.value, password.current.value)
+                .then((userCredential) => {
+                    // Signed up 
+                    const user = userCredential.user;
+                    console.log(user);
+                })
+                .catch((error) => {
+                    const errorCode = error.code;
+                    const errorMessage = error.message;
+                    setErrMessage(errorCode + ": " + errorMessage);
+                });
+        }
+        else {
+            // Handle sign-in logic here (not implemented in this snippet)
+            signInWithEmailAndPassword(auth, email.current.value, password.current.value)
+                .then((userCredential) => {
+                    // Signed in 
+                    const user = userCredential.user;
+                    console.log(user);
+                })
+                .catch((error) => {
+                    const errorCode = error.code;
+                    const errorMessage = error.message;
+                    setErrMessage(errorCode + ": " + errorMessage);
+                });
+        }
     }
 
     return (
