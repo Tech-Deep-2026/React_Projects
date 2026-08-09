@@ -1,11 +1,30 @@
 import Header from "./Header";
-import { useState } from "react";
+import { useState, useRef} from "react";
+import { checkValidateData } from "../utils/validations";
+
 const Login = () => {
     const [isSignInForm, setIsSignInForm] = useState(true);
+    const [errMessage, setErrMessage] = useState("");
+
+    const email = useRef(null);
+    const password = useRef(null);
 
     const signupOnclick = () => {
         setIsSignInForm(!isSignInForm);
     }
+
+    const handleSubmitButton = (e) => { 
+        e.preventDefault();
+        console.log(email.current.value, password.current.value);
+        const message = checkValidateData(email.current.value, password.current.value);
+        console.log(message.message);
+        setErrMessage(message.message);
+        // if (!isValid) {
+        //     // Handle form submission
+        //     console.log(checkValidateData.message);
+        // }
+    }
+
     return (
         <div className="absolute inset-0">
             <Header />
@@ -22,6 +41,7 @@ const Login = () => {
 
                 {!isSignInForm && (
                     <input
+                       
                         className="w-full p-2 my-4 bg-gray-800 text-white placeholder:text-gray-500 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         type="text"
                         placeholder="Full Name"
@@ -29,17 +49,21 @@ const Login = () => {
                     </input>
                 )}
                 <input
+                    ref={email}
                     className="w-full p-2 my-4 bg-gray-800 text-white placeholder:text-gray-500 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     type="email"
                     placeholder="Email"
                 />
                 <input
+                    ref={password}
                     className="w-full p-2 my-4 bg-gray-800 text-white placeholder:text-gray-500 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     type="password"
                     placeholder="Password"
                 />
+                <p className="text-red-500">{errMessage}</p>
                 <button
                     className="w-full p-2 my-4 bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700"
+                    onClick={handleSubmitButton}
                 >
                     {isSignInForm ? "Sign In" : "Sign Up"}
                 </button>

@@ -38,3 +38,15 @@ You don't have to ever use `eject`. The curated feature set is suitable for smal
     - NetflixGPT 
         - search Bar
         - Movie Suggestions
+
+# FUnctinalities
+
+- Created React App
+- Configured TailwindCSS
+- App Routing
+- Login Screen/ SignIn/SignUp Form
+- Form validataion
+    - useRef-> lets you reference a value thats not needed for rendering
+- Firebase Configuragions
+    - npm install firebase
+    - 
