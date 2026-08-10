@@ -1,13 +1,19 @@
 import Header from "./Header";
 import { useState, useRef} from "react";
 import { checkValidateData } from "../utils/validations";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { auth } from "../utils/firebase";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { addUser } from "../utils/userSlice";
 
 const Login = () => {
     const [isSignInForm, setIsSignInForm] = useState(true);
     const [errMessage, setErrMessage] = useState("");
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
 
+    const name = useRef(null);
     const email = useRef(null);
     const password = useRef(null);
 
@@ -31,7 +37,28 @@ const Login = () => {
                 .then((userCredential) => {
                     // Signed up 
                     const user = userCredential.user;
-                    console.log(user);
+                   
+                    updateProfile(user, {
+                        displayName: name.current.value, 
+                        photoURL: "https://avatars.githubusercontent.com/u/283101751?v=4&size=64"
+                    })
+                    .then(() => {
+                        const { uid, email, displayName, photoURL } = auth.currentUser;
+                        dispatch(
+                            addUser({
+                                uid: uid,
+                                email: email,
+                                displayName: displayName,
+                                photoURL: photoURL
+                            })
+                        );
+                         navigate("/browse");
+                    })
+                    .catch((error) => {
+                        setErrMessage(error.message);
+                    });
+
+                    console.log(user);      
                 })
                 .catch((error) => {
                     const errorCode = error.code;
@@ -46,6 +73,7 @@ const Login = () => {
                     // Signed in 
                     const user = userCredential.user;
                     console.log(user);
+                    navigate("/browse");
                 })
                 .catch((error) => {
                     const errorCode = error.code;
@@ -56,7 +84,7 @@ const Login = () => {
     }
 
     return (
-        <div className="absolute inset-0">
+        <div className="relative w-full h-screen">
             <Header />
             <div className="absolute inset-0 bg-black/60 z-0">
                 <img
@@ -71,12 +99,11 @@ const Login = () => {
 
                 {!isSignInForm && (
                     <input
-                       
+                        ref={name}
                         className="w-full p-2 my-4 bg-gray-800 text-white placeholder:text-gray-500 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         type="text"
                         placeholder="Full Name"
-                    >
-                    </input>
+                    />
                 )}
                 <input
                     ref={email}
