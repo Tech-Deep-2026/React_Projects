@@ -1,10 +1,12 @@
 import Header from "./Header";
+import useNowPlayingMovies from "../Hooks/useNowPlayingMovies";
 
 const Browse = () => {
+    useNowPlayingMovies();
+
     return (
         <div>  
             <Header /> 
-            <h1>Browse Page</h1>
         </div>
     )
 }

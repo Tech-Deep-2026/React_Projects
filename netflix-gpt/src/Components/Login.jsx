@@ -6,6 +6,7 @@ import { auth } from "../utils/firebase";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
+import { USER_AVTAR, BG_LOGIN } from "../utils/constant";
 
 const Login = () => {
     const [isSignInForm, setIsSignInForm] = useState(true);
@@ -40,7 +41,7 @@ const Login = () => {
                    
                     updateProfile(user, {
                         displayName: name.current.value, 
-                        photoURL: "https://avatars.githubusercontent.com/u/283101751?v=4&size=64"
+                        photoURL: USER_AVTAR
                     })
                     .then(() => {
                         const { uid, email, displayName, photoURL } = auth.currentUser;
@@ -73,7 +74,6 @@ const Login = () => {
                     // Signed in 
                     const user = userCredential.user;
                     console.log(user);
-                    navigate("/browse");
                 })
                 .catch((error) => {
                     const errorCode = error.code;
@@ -88,7 +88,7 @@ const Login = () => {
             <div className="absolute inset-0">
                 <img
                     className="h-full w-full object-cover"
-                    src="https://assets.nflxext.com/ffe/siteui/vlv3/0ce6c17e-e188-4f13-aaf2-6366e12ba739/web/IN-en-20260803-TRIFECTA-perspective_7730cca2-6324-4104-bf66-1a1f6e1a3e61_large.jpg"
+                    src={BG_LOGIN}
                     alt="Background Login"
                 />
                 <div className="absolute inset-0 bg-black/60" />

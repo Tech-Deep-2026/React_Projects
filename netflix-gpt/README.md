@@ -49,4 +49,14 @@ You don't have to ever use `eject`. The curated feature set is suitable for smal
     - useRef-> lets you reference a value thats not needed for rendering
 - Firebase Configuragions
     - npm install firebase
-    - 
+    - configured firebase
+    - could signIn/SignOut sucessfully
+- Bux fix- when logged In if customer trying toaccess login screen he is now correctly re-directing to browse screen & Vice versa
+- unsubscribed to the onauthstatechanged callback
+- Integrated TMDB
+    - Go to https://www.themoviedb.org/
+    - Log in to the website
+    - Go to login & click on the API tab in the side Menu.
+    - Click on the " Click here link under the Request an API Key Section
+    - Fill in the details(create App) & save.
+    - You will get an API Read Access Token & API Key
