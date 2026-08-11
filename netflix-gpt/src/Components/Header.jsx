@@ -14,26 +14,27 @@ const Header = () => {
             });
     }
     return (
-        <div className="flex items-center justify-between p-4 text-white">
+        <div className="absolute left-0 top-0 z-20 flex w-full items-center justify-between p-4 text-white md:px-8">
             <img
-                className="w-32 h-12 object-contain"
+                className="h-12 w-32 object-contain"
                 src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
                 alt="Netflix Logo"
             />
-            <div className="flex space-x-4">
-                <img
-                    className="w-8 h-8 rounded-full"
-                    src="https://avatars.githubusercontent.com/u/283101751?v=4&size=64"
-                    alt="User Profile"
-                />
-                <p className="text-black">{auth.currentUser?.displayName}</p>
-                {
+            {auth.currentUser &&
+                <div className="flex space-x-4">
+                    <img
+                        className="w-8 h-8 rounded-full"
+                        src="https://avatars.githubusercontent.com/u/283101751?v=4&size=64"
+                        alt="User Profile"
+                    />
+                    <p className="text-black">{auth.currentUser?.displayName}</p>
+
                     <button
                         onClick={() => { HandleSignOut() }}
                         className="px-4 py-2 bg-gray-800 rounded hover:bg-gray-700"
                     >Sign Out</button>
-                }
-            </div>
+                </div>
+            }
         </div>
     )
 }

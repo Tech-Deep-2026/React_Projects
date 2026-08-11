@@ -84,16 +84,20 @@ const Login = () => {
     }
 
     return (
-        <div className="relative w-full h-screen">
-            <Header />
-            <div className="absolute inset-0 bg-black/60 z-0">
+        <div className="relative min-h-screen w-full overflow-hidden bg-black">
+            <div className="absolute inset-0">
                 <img
-                    className="w-full h-full object-cover"
-                    src="https://assets.nflxext.com/ffe/siteui/vlv3/0ce6c17e-e188-4f13-aaf2-6366e12ba739/web/IN-en-20260803-TRIFECTA-perspective_7730cca2-6324-4104-bf66-1a1f6e1a3e61_large.jpg" alt="Background Login"
+                    className="h-full w-full object-cover"
+                    src="https://assets.nflxext.com/ffe/siteui/vlv3/0ce6c17e-e188-4f13-aaf2-6366e12ba739/web/IN-en-20260803-TRIFECTA-perspective_7730cca2-6324-4104-bf66-1a1f6e1a3e61_large.jpg"
+                    alt="Background Login"
                 />
+                <div className="absolute inset-0 bg-black/60" />
             </div>
-            <form className="w-3/12 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-black p-8 rounded-lg bg-opacity-80">
-                <h1 className="text-3xl font-bold mb-4 text-white ">
+
+            <Header />
+
+            <form className="absolute left-1/2 top-1/2 z-10 w-[90%] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg bg-black/80 p-8 shadow-2xl sm:w-3/4 md:w-2/3 lg:w-[400px]">
+                <h1 className="mb-4 text-3xl font-bold text-white">
                     {isSignInForm ? "Sign In" : "Sign Up"}
                 </h1>
 
