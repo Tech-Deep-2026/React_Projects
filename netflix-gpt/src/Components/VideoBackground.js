@@ -1,35 +1,18 @@
-import { useDispatch } from "react-redux";
-import { API_Options } from "../utils/constant";
-import { useEffect } from "react";
+import { useSelector } from "react-redux";
+import useMovieTrailer from "../Hooks/useMovieTrailer";
 
 const VideoBackground = ({movieId})=>{
-    const dispatch = useDispatch();
+   const trailerVideo = useSelector((store)=>store.movies?.trailerVideo);
 
-    const getMovieVideos = async ()=>{
-        const data = await fetch(
-            "https://api.themoviedb.org/3/movie/1368337/videos?language=en-US",
-            API_Options
-        );
-
-        const json = await data.json();
-        console.log("movieVideos "+ json);
-        const videos = json.result;
-        console.log(videos);
-
-    };
-
-    useEffect(()=>{
-        getMovieVideos();
-    }, []);
+   useMovieTrailer(movieId);
 
     return (
-        <div>
+        <div className="w-screen">
             <iframe 
-                width="560" 
-                height="315" 
-                src="https://www.youtube.com/embed/xySbqufkMWs?si=OeApE9dw0Ka6Gu6W" 
+                className="w-screen aspect-video"
+                src={"https://www.youtube.com/embed/" + trailerVideo?.key+"?&autoplay=1&mute=1"} 
                 title="YouTube video player"  
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
             >
             </iframe>
         </div>
