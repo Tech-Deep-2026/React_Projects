@@ -14,7 +14,6 @@ const useNowPlayingMovies = () =>{
             API_Options
         );
         const movies = await data.json();
-        console.log(movies.results);
         dispatch(addNowPlayingMovies(movies.results));
     };
 

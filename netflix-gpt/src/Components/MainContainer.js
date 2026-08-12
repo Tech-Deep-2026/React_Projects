@@ -6,15 +6,15 @@ const MainContainer = () => {
     const movies = useSelector(store => store.movies?.nowPlayingMovies);
     if (!movies) return;
 
-    const mainMovies = movies[0];
+    const mainMovies = movies[8];
 
     const { original_title, overview, id } = mainMovies;
     console.log(original_title);
 
     return (
-        <div className="">
-            <VideoTitle title={original_title} overview={overview} />
+        <div className="relative w-screen h-screen overflow-hidden">
             <VideoBackground movieId={id} />
+            <VideoTitle title={original_title} overview={overview} />
         </div>
     )
 }

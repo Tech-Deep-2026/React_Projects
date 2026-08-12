@@ -2,7 +2,7 @@
 const VideoTitle = ({title, overview})=>{
 
     return (
-        <div className="w-screen aspect-video pt-[25%] px-12 absolute text-white bg-gradient-to-r">
+        <div className="w-screen aspect-video pt-[20%] px-12 absolute top-0 left-0 z-20 text-white bg-gradient-to-r">
             <h1 className="font-bold text-3xl">{title}</h1>
             <p className="py-6 text-xs w-1/4">{overview}</p>
             <div className="w-1/4">

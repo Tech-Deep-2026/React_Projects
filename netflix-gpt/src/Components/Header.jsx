@@ -41,7 +41,7 @@ const Header = () => {
     }, []);
 
     return (
-        <div className="absolute left-0 top-0 z-20 flex w-full items-center justify-between p-4 text-white md:px-8">
+        <div className="absolute left-0 top-0 z-20 flex w-full items-center justify-between p-4 text-white md:px-8 top-4">
             <img
                 className="h-12 w-32 object-contain"
                 src={LOGO}
@@ -54,11 +54,11 @@ const Header = () => {
                         src="https://avatars.githubusercontent.com/u/283101751?v=4&size=64"
                         alt="User Profile"
                     />
-                    <p className="text-black">{auth.currentUser?.displayName}</p>
+                    <p className="text-white">{auth.currentUser?.displayName}</p>
 
                     <button
                         onClick={() => { HandleSignOut() }}
-                        className="px-4 py-2 bg-gray-800 rounded hover:bg-gray-700"
+                        className="p-1 px-2 bg-gray-400 rounded hover:bg-gray-700 h-8 text-sm"
                     >Sign Out</button>
                 </div>
             }
