@@ -17,6 +17,4 @@ export const API_Options = {
 
 export const IMG_CDN_URL = "https://image.tmdb.org/t/p/w500";
 
-export const OPENAI_API_KEY = "REDACTED_OPENAI_KEY";
-
-//export const OPENAI_API_KEY = "REDACTED_OPENAI_KEY2";
+export const OPENAI_API_KEY = process.env.REACT_APP_OPENAI_API_KEY;
