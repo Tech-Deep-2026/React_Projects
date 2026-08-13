@@ -9,7 +9,6 @@ const MainContainer = () => {
     const mainMovies = movies[8];
 
     const { original_title, overview, id } = mainMovies;
-    console.log(original_title);
 
     return (
         <div className="relative w-screen h-screen overflow-hidden">

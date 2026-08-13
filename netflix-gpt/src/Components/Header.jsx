@@ -1,14 +1,16 @@
 import { auth } from "../utils/firebase";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addUser, removeUser } from "../utils/userSlice";
 import { onAuthStateChanged } from "firebase/auth";
-import { LOGO } from "../utils/constant";
+import { LOGO, USER_AVTAR } from "../utils/constant";
+import { addShowGptSearch } from "../utils/gptSlice";
 
 const Header = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
+    const showGptSearch = useSelector((store)=>store.gpt.showGptSearch);
 
     const HandleSignOut = () => {
         auth.signOut()
@@ -19,7 +21,7 @@ const Header = () => {
     }
 
     useEffect(() => {
-        const unsubscribe =onAuthStateChanged(auth, (user) => {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
                 // User is signed in, see docs for a list of available properties
                 const { uid, email, displayName, photoURL } = user;
@@ -40,8 +42,12 @@ const Header = () => {
         return ()=> unsubscribe();
     }, []);
 
+    const handleGptSearchClick = () => {
+        dispatch(addShowGptSearch());
+    }
+
     return (
-        <div className="absolute left-0 top-0 z-20 flex w-full items-center justify-between p-4 text-white md:px-8 top-4">
+        <div className="absolute left-0 z-50 flex w-full items-center justify-between p-4 text-white md:px-8 bg-gradient-to-b">
             <img
                 className="h-12 w-32 object-contain"
                 src={LOGO}
@@ -49,9 +55,14 @@ const Header = () => {
             />
             {auth.currentUser &&
                 <div className="flex space-x-4">
+                    <button
+                        className="bg-purple-800 px-2 rounded-lg"
+                        onClick={handleGptSearchClick}>
+                        {!showGptSearch? "GPT Search":"HomePage"}
+                    </button>
                     <img
                         className="w-8 h-8 rounded-full"
-                        src="https://avatars.githubusercontent.com/u/283101751?v=4&size=64"
+                        src={USER_AVTAR}
                         alt="User Profile"
                     />
                     <p className="text-white">{auth.currentUser?.displayName}</p>

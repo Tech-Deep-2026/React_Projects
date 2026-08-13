@@ -5,8 +5,13 @@ import SecondaryContainer from "./SecondaryContainer";
 import usePopularMovies from "../Hooks/usePopularMovies";
 import useTrendingMovies from "../Hooks/useTrendingMovies";
 import useUpcommingMovies from "../Hooks/useUpcommingMovies";
+import { useSelector } from "react-redux";
+import GptSearch from "./GptSearch";
 
 const Browse = () => {
+    const showGptSearch = useSelector((store) => store.gpt?.showGptSearch);
+    console.log("showGptSearch", showGptSearch);
+
     useNowPlayingMovies();
     usePopularMovies();
     useTrendingMovies();
@@ -14,9 +19,13 @@ const Browse = () => {
 
     return (
         <div className="relative">  
-            <Header /> 
-            <MainContainer />
-            <SecondaryContainer />
+            <Header />
+            {showGptSearch ? <GptSearch /> :
+                <>
+                    <MainContainer />
+                    <SecondaryContainer />
+                </>
+            }
         </div>
     )
 }

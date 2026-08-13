@@ -60,3 +60,7 @@ You don't have to ever use `eject`. The curated feature set is suitable for smal
     - Click on the " Click here link under the Request an API Key Section
     - Fill in the details(create App) & save.
     - You will get an API Read Access Token & API Key
+
+- OpenAI Integrations - https://www.npmjs.com/package/openai?activeTab=readme 
+    - Install Open AI - npm install openai
+    - 
